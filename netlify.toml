@@ -1,0 +1,13 @@
+# Netlify build configuration for FocusFlow Timer
+[build]
+  # The command Netlify runs to build the project
+  command = "npm run build"
+  # The folder containing the built files to deploy
+  publish = "dist"
+
+# Handle single-page app routing — redirect all paths to index.html
+# so the app doesn't show a 404 on page refresh
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

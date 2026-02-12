@@ -1,0 +1,29 @@
+/* Custom font import for clean typography — must come before Tailwind */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+/* Import Tailwind CSS v4 */
+@import "tailwindcss";
+
+/* Enable class-based dark mode (Tailwind v4) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  /* Smooth color transitions when switching between work/break modes */
+  transition: background-color 0.5s ease, color 0.3s ease;
+}
+
+/* Monospace font used for the timer digits so numbers don't shift width */
+.timer-font {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Circular progress ring animation */
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.5s ease;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
