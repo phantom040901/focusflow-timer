@@ -276,6 +276,9 @@ export function useAmbientSound() {
   }, []);
 
   // Create and start a new sound
+  // Mobile browsers require AudioContext.resume() to be called inside a user
+  // gesture (tap/click) handler. Without this, the context stays "suspended"
+  // and no audio plays. We call resume() right after creating the context.
   const startSound = useCallback((soundType, vol) => {
     // Destroy any existing sound first
     destroySound();
@@ -283,6 +286,11 @@ export function useAmbientSound() {
     try {
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       audioContextRef.current = ctx;
+
+      // Mobile fix: explicitly resume the context (it starts suspended on mobile)
+      if (ctx.state === 'suspended') {
+        ctx.resume();
+      }
 
       const creator = SOUND_CREATORS[soundType];
       if (creator) {
@@ -305,7 +313,8 @@ export function useAmbientSound() {
     } else {
       if (audioContextRef.current && activeNodesRef.current) {
         // We have a paused sound — resume it
-        audioContextRef.current.resume();
+        // Using .then() because resume() returns a promise on some mobile browsers
+        audioContextRef.current.resume().catch(() => {});
       } else {
         // No sound exists yet — create one
         startSound(currentSound, volume);

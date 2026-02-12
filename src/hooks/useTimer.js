@@ -59,6 +59,10 @@ export function useTimer(settings) {
     try {
       // Create a simple beep using the Web Audio API
       const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      // Mobile fix: resume context if suspended
+      if (audioContext.state === 'suspended') {
+        audioContext.resume();
+      }
       const oscillator = audioContext.createOscillator();
       const gainNode = audioContext.createGain();
 
